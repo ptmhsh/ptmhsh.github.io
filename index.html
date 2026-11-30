@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahesh Kumar Pati</title>
+<meta name="description" content="Mahesh Kumar Pati: research on what reasoning language models know about their own reasoning, probing hidden states, early exit, and evaluation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --text: #1d1d1f;
+    --muted: #5f6368;
+    --faint: #8a8f96;
+    --rule: #e4e1da;
+    --accent: #1f5f8b;
+    --accent-hover: #143f5e;
+    --tag-bg: #eef3f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141516;
+      --text: #e8e6e3;
+      --muted: #a9adb3;
+      --faint: #7d8188;
+      --rule: #2c2e31;
+      --accent: #7fb6dc;
+      --accent-hover: #a9d0ea;
+      --tag-bg: #1e2a33;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-hover); text-decoration: underline; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+  nav {
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 15px;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 0 8px;
+  }
+  nav .name { font-weight: 600; color: var(--text); }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; }
+
+  header.intro { padding: 40px 0 24px; border-bottom: 1px solid var(--rule); }
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 12px; font-weight: 600; letter-spacing: -0.01em; }
+  .lede { font-size: 19px; color: var(--text); margin: 0 0 16px; }
+  .links {
+    font-family: Inter, system-ui, sans-serif; font-size: 15px;
+    display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px;
+  }
+
+  section { padding: 32px 0 8px; }
+  h2 {
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 18px;
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tags li {
+    font-family: Inter, system-ui, sans-serif; font-size: 14px;
+    background: var(--tag-bg); padding: 4px 10px; border-radius: 999px;
+  }
+
+  .paper { margin: 0 0 24px; }
+  .paper .title { font-weight: 600; font-size: 19px; line-height: 1.35; }
+  .paper .authors, .paper .venue { font-size: 16px; color: var(--muted); }
+  .paper .venue { font-style: italic; }
+  .paper .actions { font-family: Inter, system-ui, sans-serif; font-size: 14px; margin-top: 4px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .paper p.summary { font-size: 16px; margin: 6px 0 0; }
+  .soon { color: var(--faint); }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: grid; grid-template-columns: 120px 1fr; gap: 16px;
+    padding: 10px 0; border-top: 1px solid var(--rule);
+  }
+  .timeline li:first-child { border-top: 0; }
+  .timeline .when { font-family: Inter, system-ui, sans-serif; font-size: 14px; color: var(--muted); padding-top: 3px; }
+  .timeline .role { font-weight: 600; }
+  .timeline .org { color: var(--muted); font-size: 16px; }
+  h3 { font-size: 16px; font-family: Inter, system-ui, sans-serif; font-weight: 600; margin: 24px 0 6px; color: var(--text); }
+
+  footer {
+    font-family: Inter, system-ui, sans-serif; font-size: 14px; color: var(--faint);
+    border-top: 1px solid var(--rule); margin-top: 40px; padding: 20px 0 40px;
+  }
+
+  @media (max-width: 560px) {
+    body { font-size: 17px; }
+    h1 { font-size: 32px; }
+    nav ul { gap: 14px; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="name">Mahesh Kumar Pati</span>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#papers">Papers</a></li>
+      <li><a href="#background">Background</a></li>
+    </ul>
+  </nav>
+
+  <header class="intro">
+    <h1>Mahesh Kumar Pati</h1>
+    <p class="lede">
+      I study what reasoning language models know about their own reasoning. My current work asks
+      whether a model's hidden states reveal when it has already found the right answer, so that it
+      can stop thinking early, and how to evaluate such claims rigorously.
+    </p>
+    <p class="lede">
+      I am a software engineer at Amazon (AWS Security). My research on reasoning models is independent work,
+      carried out on my own time and self-funded.
+    </p>
+    <div class="links">
+      <a href="mailto:pt.mhsh@gmail.com">Email</a>
+      <a href="https://github.com/ptmhsh">GitHub</a>
+      <a href="https://orcid.org/0009-0006-1631-9376">ORCID</a>
+      <a href="https://openreview.net/profile?id=~Mahesh_Kumar_Pati1">OpenReview</a>
+      <a href="https://www.linkedin.com/in/mahesh-kumar-pati-53177453/">LinkedIn</a>
+      <!-- TODO: add Google Scholar link once the profile URL is known -->
+    </div>
+  </header>
+
+  <section id="research">
+    <h2>Research interests</h2>
+    <ul class="tags">
+      <li>Reasoning models</li>
+      <li>Probing hidden states</li>
+      <li>Early exit and efficient inference</li>
+      <li>Activation steering</li>
+      <li>Evaluation methodology</li>
+      <li>Interpretability</li>
+    </ul>
+  </section>
+
+  <section id="papers">
+    <h2>Papers</h2>
+
+    <div class="paper">
+      <div class="title">Do Reasoning Models Know When to Stop? Hidden-State Probes for Early Exit Under Strict Evaluation</div>
+      <div class="authors"><strong>Mahesh Kumar Pati</strong></div>
+      <div class="venue">Preprint, 2026</div>
+      <p class="summary">
+        Linear probes on the hidden state read after a forced tentative answer let reasoning models stop
+        early, saving 14&ndash;48% of thinking tokens at about one point of accuracy across five models,
+        where fixed budgets, answer stability and output-confidence rules save 0&ndash;12%. Strict evaluation
+        (splits by problem, position baselines, control tasks, held-out thresholds, honest token costs)
+        shows where the signal is real and where it is not.
+      </p>
+      <div class="actions">
+        <!-- TODO: replace with the arXiv abs/PDF links once posted -->
+        <span class="soon">arXiv (coming soon)</span>
+        <span class="soon">Code (coming soon)</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="background">
+    <h2>Background</h2>
+    <ul class="timeline">
+      <li><span class="when">2022 &ndash; now</span>
+        <div><div class="role">Software Engineer</div><div class="org">Amazon (AWS Security) &middot; Austin, TX</div></div></li>
+      <li><span class="when">2019 &ndash; 2022</span>
+        <div><div class="role">Software Engineer</div><div class="org">Microsoft &middot; Redmond, WA</div></div></li>
+      <li><span class="when">2017 &ndash; 2019</span>
+        <div><div class="role">Software Engineer</div><div class="org">Apple &middot; Santa Clara, CA</div></div></li>
+      <li><span class="when">2016 &ndash; 2017</span>
+        <div><div class="role">Software Engineer</div><div class="org">Cisco (Insieme Networks) &middot; San Jose, CA</div></div></li>
+      <li><span class="when">2013 &ndash; 2014</span>
+        <div><div class="role">Associate Software Engineer</div><div class="org">Accenture &middot; Hyderabad</div></div></li>
+    </ul>
+
+    <h3>Education</h3>
+    <ul class="timeline">
+      <li><span class="when">2014 &ndash; 2015</span>
+        <div><div class="role">M.S., Computer Engineering</div><div class="org">North Carolina State University</div></div></li>
+      <li><span class="when">2008 &ndash; 2012</span>
+        <div><div class="role">B.Tech., Electronics and Communication Engineering</div><div class="org">JNTU College of Engineering, Kukatpally (Hyderabad)</div></div></li>
+    </ul>
+  </section>
+
+  <footer>
+    Mahesh Kumar Pati &middot; <a href="mailto:pt.mhsh@gmail.com">pt.mhsh@gmail.com</a>
+  </footer>
+</div>
+</body>
+</html>
