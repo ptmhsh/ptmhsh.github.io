@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahesh Kumar Pati</title>
-<meta name="description" content="Mahesh Kumar Pati: research on what reasoning language models know about their own reasoning, probing hidden states, early exit, and evaluation.">
+<meta name="description" content="Mahesh Kumar Pati: research on what reasoning language models know about their own reasoning, probing hidden states, early exit, and evaluation, and on the security of attestation verifiers for confidential AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -126,7 +126,7 @@
       can stop thinking early, and how to evaluate such claims rigorously.
     </p>
     <p class="lede">
-      I am a software engineer at Amazon (AWS Security). My research on reasoning models is independent work,
+      I am a software engineer at Amazon (AWS Security). My research is independent work,
       carried out on my own time and self-funded.
     </p>
     <div class="links">
@@ -148,11 +148,29 @@
       <li>Activation steering</li>
       <li>Evaluation methodology</li>
       <li>Interpretability</li>
+      <li>Confidential computing and attestation</li>
     </ul>
   </section>
 
   <section id="papers">
     <h2>Papers</h2>
+
+    <div class="paper">
+      <div class="title">Verified by Default? Differential Testing of Attestation Verifiers, and an Audit of Confidential-AI Clients</div>
+      <div class="authors"><strong>Mahesh Kumar Pati</strong></div>
+      <div class="venue">Preprint, Zenodo, 2026</div>
+      <p class="summary">
+        A differential testing harness re-signs single-defect AMD SEV-SNP and Intel TDX attestation evidence under its own
+        vendor-shaped key infrastructure and runs it against four open-source verifier libraries: defaults accept many defects
+        that a production deployment must reject, and strict configurations close most gaps, but not all. An audit of 14 client
+        verifiers from confidential-inference providers finds that only 3 of 10 enforce a firmware floor by default. Vendor-specific
+        details are withheld until fixes ship.
+      </p>
+      <div class="actions">
+        <a href="https://zenodo.org/records/25262418/files/Pati_verified_by_default_v1.pdf">PDF</a>
+        <a href="https://doi.org/10.5281/zenodo.25262418">DOI: 10.5281/zenodo.25262418</a>
+      </div>
+    </div>
 
     <div class="paper">
       <div class="title">Do Reasoning Models Know When to Stop? Hidden-State Probes for Early Exit Under Strict Evaluation</div>
